@@ -29,28 +29,32 @@ const steps = [
 
 export function Process() {
   return (
-    <section id="approach" className="bg-night py-20 text-white sm:py-28">
+    <section id="approach" className="bg-night py-16 text-white sm:py-20">
       <div className="container-shell">
-        <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
+        <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
           <div>
             <p className="section-kicker !text-lime">Delivery approach</p>
-            <h2 className="mt-6 text-4xl font-semibold leading-[1] tracking-[-0.05em] sm:text-6xl">
+            <h2 className="mt-5 text-4xl font-semibold leading-[1.08] tracking-[-0.045em] sm:text-5xl lg:text-[3.5rem]">
               Clear steps.
-              <span className="block text-white/35">Visible progress.</span>
+              <span className="block text-white/75">Visible progress.</span>
             </h2>
+            <p className="mt-6 max-w-md text-base leading-7 text-white/70 sm:text-lg">
+              From understanding your workflow to launch and ongoing improvement,
+              every stage has a clear purpose and a practical outcome.
+            </p>
           </div>
-          <div className="relative min-h-[280px] overflow-hidden rounded-[24px]">
+          <div className="relative aspect-[3/2] w-full max-w-[520px] overflow-hidden rounded-[24px] border border-white/10 lg:justify-self-end">
             <Image
-              src="/images/approach-process.png"
-              alt="A visual representation of the four-stage software delivery process"
+              src="/images/application-team.webp"
+              alt="A man and woman planning a software application together"
               fill
-              sizes="(min-width: 1024px) 700px, 100vw"
+              sizes="(min-width: 1024px) 520px, (min-width: 640px) 520px, calc(100vw - 28px)"
               className="object-cover"
             />
           </div>
         </div>
 
-        <div className="mt-16 border-t border-white/15">
+        <div className="mt-10 border-t border-white/15">
           {steps.map((step) => (
             <article
               key={step.number}
@@ -61,7 +65,7 @@ export function Process() {
                 {step.title}
               </h3>
               <p className="max-w-xl text-sm leading-6 text-white/55">{step.text}</p>
-              <p className="font-mono text-[9px] uppercase leading-5 tracking-[0.12em] text-white/35 sm:text-right">
+              <p className="text-xs leading-5 text-white/60 sm:text-right">
                 {step.output}
               </p>
             </article>
