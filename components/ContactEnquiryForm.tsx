@@ -1,30 +1,42 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 
 type Challenge = {
   first: number;
   second: number;
 };
 
-const initialChallenge: Challenge = { first: 7, second: 5 };
+const challengeKey = "cunnectit-last-security-question";
 
-function newChallenge(): Challenge {
-  return {
-    first: Math.floor(Math.random() * 8) + 2,
-    second: Math.floor(Math.random() * 8) + 2,
-  };
+function newChallenge(previous: Challenge | null = null): Challenge {
+  let previousIndex = previous ? (previous.first - 2) * 8 + previous.second - 2 : -1;
+  try {
+    const stored = sessionStorage.getItem(challengeKey);
+    if (previousIndex < 0 && stored !== null) previousIndex = Number(stored);
+  } catch {
+    // Question generation still works if browser storage is unavailable.
+  }
+  const hasPrevious = Number.isInteger(previousIndex) && previousIndex >= 0 && previousIndex < 64;
+  let index = Math.floor(Math.random() * (hasPrevious ? 63 : 64));
+  if (hasPrevious && index >= previousIndex) index += 1;
+  try { sessionStorage.setItem(challengeKey, String(index)); } catch {}
+  return { first: Math.floor(index / 8) + 2, second: index % 8 + 2 };
 }
 
 export function ContactEnquiryForm() {
-  const [challenge, setChallenge] = useState(initialChallenge);
+  const [challenge, setChallenge] = useState<Challenge | null>(null);
   const [answer, setAnswer] = useState("");
   const [error, setError] = useState("");
   const [status, setStatus] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
-  function refreshChallenge() {
+  useEffect(() => {
     setChallenge(newChallenge());
+  }, []);
+
+  function refreshChallenge() {
+    setChallenge(newChallenge(challenge));
     setAnswer("");
     setError("");
   }
@@ -33,7 +45,7 @@ export function ContactEnquiryForm() {
     event.preventDefault();
     setStatus("");
 
-    if (Number(answer) !== challenge.first + challenge.second) {
+    if (!challenge || Number(answer) !== challenge.first + challenge.second) {
       setError("Please enter the correct security answer.");
       return;
     }
@@ -141,10 +153,11 @@ export function ContactEnquiryForm() {
           <div className="flex flex-wrap items-center gap-3 text-sm">
             <span className="font-medium">Security verification</span>
             <span className="font-mono font-semibold">
-              {challenge.first} + {challenge.second} =
+              {challenge ? `${challenge.first} + ${challenge.second} =` : "Loading…"}
             </span>
             <input
               type="number"
+              disabled={!challenge}
               value={answer}
               onChange={(event) => setAnswer(event.target.value)}
               className="h-11 w-20 border border-ink/20 bg-white px-3 text-center outline-none focus:border-coral"
@@ -176,7 +189,7 @@ export function ContactEnquiryForm() {
 
         <button
           type="submit"
-          disabled={submitting}
+          disabled={submitting || !challenge}
           className="w-full bg-night px-6 py-4 text-sm font-bold uppercase tracking-[0.08em] text-white transition hover:bg-coral hover:text-white disabled:cursor-wait disabled:opacity-60"
         >
           {submitting ? "Sending enquiry..." : "Send enquiry"}{" "}

@@ -19,10 +19,10 @@ export function Hero() {
   return (
     <section
       id="top"
-      className="relative isolate min-h-[780px] overflow-hidden bg-paper pt-20 text-ink"
+      className="relative isolate min-h-[780px] overflow-hidden bg-paper text-ink"
     >
       <Image
-        src="/images/technology-platform.png"
+        src="/images/cloud-team.webp"
         alt=""
         fill
         priority

@@ -1,6 +1,7 @@
 const anchors = [
   { label: "Overview", href: "#services" },
   { label: "Service Areas", href: "#capabilities" },
+  { label: "Our Products", href: "#products" },
   { label: "How We Deliver", href: "#approach" },
   { label: "Working With Us", href: "#about" },
   { label: "Technology", href: "#technology" },
@@ -10,9 +11,9 @@ const anchors = [
 
 export function AnchorNav() {
   return (
-    <div className="sticky top-[94px] z-30 hidden bg-paper/95 py-3 backdrop-blur-md md:block">
+    <div className="fixed inset-x-0 top-[69px] z-40 hidden h-[76px] border-b border-line bg-paper py-3 md:block">
       <nav
-        className="container-shell flex items-center gap-6 overflow-x-auto rounded-xl bg-[#f0f1f3] px-6 py-4"
+        className="container-shell flex items-center h-[51px] gap-6 overflow-x-auto rounded-xl bg-[#f0f1f3] px-6 py-4"
         aria-label="Page sections"
       >
         {anchors.map((anchor) => (

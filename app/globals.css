@@ -48,6 +48,7 @@ a {
 
 #services,
 #capabilities,
+#products,
 #about,
 #approach,
 #technology,
@@ -183,13 +184,15 @@ a {
 }
 
 @media (min-width: 768px) {
+  #top,
   #services,
   #capabilities,
+#products,
   #about,
   #approach,
   #technology,
   #clients,
   #contact {
-    scroll-margin-top: 180px;
+    scroll-margin-top: 90px;
   }
 }

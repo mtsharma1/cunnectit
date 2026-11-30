@@ -1,5 +1,4 @@
 import { About } from "@/components/About";
-import { AnchorNav } from "@/components/AnchorNav";
 import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
 import { Hero } from "@/components/Hero";
@@ -10,10 +9,9 @@ import { TechStack } from "@/components/TechStack";
 
 export default function Home() {
   return (
-    <main>
+    <main className="pt-[69px]">
       <Navbar />
       <Hero />
-      <AnchorNav />
       <Services />
       <About />
       <Process />

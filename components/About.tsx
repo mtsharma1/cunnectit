@@ -22,19 +22,19 @@ const showcase = [
   {
     title: "Process automation",
     text: "Replace fragmented manual work with one clear operational flow.",
-    image: "/images/about-consulting.png",
+    image: "/images/consulting-team.webp",
     href: "#services",
   },
   {
     title: "Custom applications",
     text: "Build focused software around the work your team actually performs.",
-    image: "/images/approach-process.png",
+    image: "/images/application-team.webp",
     href: "#approach",
   },
   {
     title: "Data & cloud",
     text: "Connect information, reporting, and infrastructure for better decisions.",
-    image: "/images/technology-platform.png",
+    image: "/images/cloud-team.webp",
     href: "#technology",
   },
 ];
@@ -47,8 +47,8 @@ export function About() {
           <div className="relative lg:sticky lg:top-28">
             <div className="relative min-h-[560px] overflow-hidden rounded-[28px] bg-night">
               <Image
-                src="/images/about-consulting.png"
-                alt="Consultants reviewing a business process and inventory information"
+                src="/images/consulting-team.webp"
+                alt="A man and woman reviewing business workflows together"
                 fill
                 sizes="(min-width: 1024px) 560px, 100vw"
                 className="object-cover"

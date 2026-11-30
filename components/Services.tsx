@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { Products } from "@/components/Products";
 
 const services = [
   {
@@ -79,8 +80,8 @@ export function Services() {
           </div>
           <div className="relative order-1 min-h-[420px] overflow-hidden rounded-2xl lg:order-2">
             <Image
-              src="/images/about-consulting.png"
-              alt="Consultants reviewing a business process and data"
+              src="/images/service-overview-team.webp"
+              alt="A woman and man reviewing a business workflow chart together"
               fill
               sizes="(min-width: 1024px) 620px, 100vw"
               className="object-cover"
@@ -91,8 +92,8 @@ export function Services() {
         <div className="mt-20 grid gap-10 lg:grid-cols-2 lg:items-center">
           <div className="relative min-h-[380px] overflow-hidden rounded-2xl">
             <Image
-              src="/images/technology-platform.png"
-              alt="Connected application, database, cloud, and analytics platform"
+              src="/images/cloud-team.webp"
+              alt="A man and woman discussing technology and analytics"
               fill
               sizes="(min-width: 1024px) 620px, 100vw"
               className="object-cover"
@@ -151,6 +152,7 @@ export function Services() {
             ))}
           </div>
         </div>
+        <Products />
       </div>
     </section>
   );

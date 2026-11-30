@@ -31,46 +31,80 @@ export function PrivacyConsentBanner() {
     const params = new URLSearchParams(window.location.search);
     const explicitlyOpened = params.get("privacy-settings") === "open";
     try {
-      const stored = localStorage.getItem(choiceKey);
+      const stored = localStorage.getItem(choiceKey)
+        || decodeURIComponent(document.cookie.split("; ")
+          .find((cookie) => cookie.startsWith("cunnectit_privacy_preference="))
+          ?.split("=").slice(1).join("=") || "");
       const choice = stored ? JSON.parse(stored) as StoredChoice : null;
       setVisible(
         explicitlyOpened
         || !choice
-        || choice.policyVersion !== policyVersion,
+        || choice.policyVersion !== policyVersion
+        || !["accepted", "declined"].includes(choice.decision),
       );
     } catch {
-      localStorage.removeItem(choiceKey);
-      setVisible(true);
+      try {
+        const stored = document.cookie.split("; ")
+          .find((cookie) => cookie.startsWith("cunnectit_privacy_preference="))
+          ?.split("=").slice(1).join("=");
+        const choice = stored ? JSON.parse(decodeURIComponent(stored)) as StoredChoice : null;
+        setVisible(explicitlyOpened || !choice || choice.policyVersion !== policyVersion
+          || !["accepted", "declined"].includes(choice.decision));
+      } catch {
+        setVisible(true);
+      }
     }
   }, []);
 
-  const saveChoice = async (decision: PrivacyDecision) => {
+  const saveChoice = (decision: PrivacyDecision) => {
     setSaving(true);
     setError("");
+    const choice = { decision, policyVersion };
+    const serialized = JSON.stringify(choice);
+    let persisted = false;
     try {
-      const response = await fetch("/api/privacy-consent", {
+      localStorage.setItem(choiceKey, serialized);
+      persisted = true;
+    } catch {
+      // Cookies can remember the choice when local storage is unavailable.
+    }
+    try {
+      const secure = window.location.protocol === "https:" ? "; Secure" : "";
+      document.cookie = `cunnectit_privacy_choice=${decision}; Max-Age=31536000; Path=/; SameSite=Lax${secure}`;
+      document.cookie = `cunnectit_privacy_preference=${encodeURIComponent(serialized)}; Max-Age=31536000; Path=/; SameSite=Lax${secure}`;
+      persisted ||= document.cookie.split("; ").some((cookie) =>
+        cookie === `cunnectit_privacy_preference=${encodeURIComponent(serialized)}`);
+    } catch {
+      // Keep the banner open only when neither browser storage method works.
+    }
+    if (!persisted) {
+      setError("Please allow browser storage to remember your privacy preference.");
+      setSaving(false);
+      return;
+    }
+
+    window.dispatchEvent(new CustomEvent("cunnectit:privacy-consent", { detail: choice }));
+    setVisible(false);
+    setSaving(false);
+    const url = new URL(window.location.href);
+    if (url.searchParams.get("privacy-settings") === "open") {
+      url.searchParams.delete("privacy-settings");
+      window.history.replaceState(window.history.state, "", url);
+    }
+
+    // Server recording must not prevent the browser from honoring the choice.
+    try {
+      void fetch("/api/privacy-consent", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           consentId: currentConsentId(),
-          decision,
-          policyVersion,
+          ...choice,
           pagePath: `${window.location.pathname}${window.location.search}`,
         }),
-      });
-      const result = await response.json();
-      if (!response.ok) throw new Error(result.error || "Unable to save your choice.");
-
-      localStorage.setItem(choiceKey, JSON.stringify({ decision, policyVersion }));
-      document.cookie = `cunnectit_privacy_choice=${decision}; Max-Age=31536000; Path=/; SameSite=Lax; Secure`;
-      window.dispatchEvent(new CustomEvent("cunnectit:privacy-consent", {
-        detail: { decision, policyVersion },
-      }));
-      setVisible(false);
-    } catch (caught) {
-      setError(caught instanceof Error ? caught.message : "Unable to save your choice.");
-    } finally {
-      setSaving(false);
+      }).catch(() => undefined);
+    } catch {
+      // The browser preference remains valid if server recording is unavailable.
     }
   };
 

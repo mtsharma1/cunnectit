@@ -48,8 +48,8 @@ export function TechStack() {
 
           <div className="relative min-h-[460px] overflow-hidden rounded-[28px] bg-night">
             <Image
-              src="/images/technology-platform.png"
-              alt="Connected applications, data, cloud, and business intelligence systems"
+              src="/images/cloud-team.webp"
+              alt="A man and woman reviewing data and cloud solutions on a tablet"
               fill
               sizes="(min-width: 1024px) 720px, 100vw"
               className="object-cover"
