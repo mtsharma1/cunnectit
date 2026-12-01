@@ -57,10 +57,10 @@ export default function ContactPage() {
           <aside>
             <p className="section-kicker">Contact Cunnectit</p>
             <h1 className="mt-6 text-4xl font-semibold tracking-[-0.045em] sm:text-5xl">
-              What happens next?
+              Discuss your project
             </h1>
             <p className="mt-6 max-w-md text-base leading-7 text-ink/65">
-              We&apos;ll review what you send us and reply during the next working day. If it is a good fit, we&apos;ll schedule a short call to discuss your project in detail.
+              Our team will review your enquiry and respond by the next working day. Where our services align with your requirements, we will arrange an initial consultation to discuss your objectives, scope, and next steps.
             </p>
 
             <div className="mt-9 border-t border-line">
@@ -101,16 +101,16 @@ export default function ContactPage() {
 
           <div>
             <h2 className="text-2xl font-semibold tracking-[-0.025em] sm:text-3xl">
-              You don&apos;t need technical details. Business context is enough.
+              Tell us about your business requirements
             </h2>
             <p className="mt-4 text-base leading-7 text-ink/60">
-              Typical enquiries involve automation, system cleanup, API integrations, databases, reporting, cloud applications, or replacing manual workflows.
+              Share your current challenges, business objectives, and any existing systems. Whether you require process automation, custom applications, API integrations, database solutions, or reporting, we can help define a practical approach. Technical specifications are welcome but are not required.
             </p>
             <p className="mb-6 mt-3 text-sm leading-6 text-ink/60">
-              We use your details only to respond to your enquiry. See our{" "}
+              Your contact details will be used to respond to your enquiry and discuss your requirements. For more information, please review our{" "}
               <Link href="/privacy-policy" className="font-medium text-coral underline underline-offset-4">Privacy Policy</Link>
               {" "}and{" "}
-              <Link href="/security" className="font-medium text-coral underline underline-offset-4">Security page</Link>.
+              <Link href="/security" className="font-medium text-coral underline underline-offset-4">Security information</Link>.
             </p>
             <ContactEnquiryForm />
           </div>

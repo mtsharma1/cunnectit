@@ -47,30 +47,29 @@ export function About() {
     <section id="about" className="overflow-hidden bg-cream py-20 sm:py-28">
       <div className="container-shell">
         <div className="grid gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
-          <div className="relative lg:sticky lg:top-28">
-            <div className="relative min-h-[560px] overflow-hidden rounded-[28px] bg-night">
-              <Image
-                src="/images/consulting-team.webp"
-                alt="A man and woman reviewing business workflows together"
-                fill
-                sizes="(min-width: 1024px) 560px, 100vw"
-                className="object-cover"
-              />
-              <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(6,16,13,0.9),rgba(6,16,13,0.05)_65%)]" />
-              <div className="absolute inset-x-0 bottom-0 p-7 text-white sm:p-9">
-                <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-lime">
+          <div className="lg:sticky lg:top-28">
+            <div className="overflow-hidden rounded-[28px] border border-ink/10 bg-white shadow-sm">
+              <div className="relative aspect-[4/3] w-full bg-white">
+                <Image
+                  src="/images/service-overview-team.webp"
+                  alt="A woman and man reviewing a workflow together in a bright office"
+                  fill
+                  sizes="(min-width: 1024px) 560px, 100vw"
+                  className="object-cover object-top"
+                />
+              </div>
+              <div className="p-6 text-ink sm:p-8">
+                <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-coral">
                   Delhi NCR · India
                 </p>
                 <p className="mt-4 max-w-sm text-2xl font-semibold leading-tight">
                   Personal consulting backed by serious delivery capability.
                 </p>
+                <div className="mt-6 flex items-center gap-4 border-t border-ink/10 pt-5">
+                  <p className="text-3xl font-semibold text-coral">200+</p>
+                  <p className="text-sm font-medium text-muted">Clients served</p>
+                </div>
               </div>
-            </div>
-            <div className="absolute -bottom-6 -right-3 rounded-2xl bg-lime p-5 text-night shadow-xl sm:-right-6">
-              <p className="text-3xl font-semibold">200+</p>
-              <p className="mt-1 text-[10px] uppercase tracking-[0.12em]">
-                Clients served
-              </p>
             </div>
           </div>
 

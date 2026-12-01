@@ -46,15 +46,17 @@ export function TechStack() {
             </div>
           </div>
 
-          <div className="relative min-h-[460px] overflow-hidden rounded-[28px] bg-night">
+          <div className="flex flex-col overflow-hidden rounded-[28px] border border-line bg-white shadow-sm">
+            <div className="relative aspect-[3/2] min-h-[280px] w-full lg:aspect-auto lg:flex-1">
             <Image
-              src="/images/cloud-team.webp"
-              alt="A man and woman reviewing data and cloud solutions on a tablet"
+              src="/images/service-applications-v2.webp"
+              alt="A man and woman discussing a software platform in a bright daylight office"
               fill
               sizes="(min-width: 1024px) 720px, 100vw"
-              className="object-cover"
+              className="object-cover object-top"
             />
-            <div className="absolute inset-x-0 bottom-0 bg-night/80 p-7 text-white backdrop-blur-sm sm:p-9">
+            </div>
+            <div className="border-t border-line bg-white p-7 text-ink sm:p-9">
               <p className="max-w-xl text-lg font-medium">
                 Extend what already works. Modernise what holds the business
                 back. Build new only where it creates real value.
