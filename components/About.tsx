@@ -22,19 +22,22 @@ const showcase = [
   {
     title: "Process automation",
     text: "Replace fragmented manual work with one clear operational flow.",
-    image: "/images/consulting-team.webp",
+    image: "/images/service-automation-v2.webp",
+    alt: "A man and woman mapping a business workflow on a planning board",
     href: "#services",
   },
   {
     title: "Custom applications",
     text: "Build focused software around the work your team actually performs.",
-    image: "/images/application-team.webp",
+    image: "/images/service-applications-v2.webp",
+    alt: "A man and woman developing an application at a workstation",
     href: "#approach",
   },
   {
     title: "Data & cloud",
     text: "Connect information, reporting, and infrastructure for better decisions.",
-    image: "/images/cloud-team.webp",
+    image: "/images/service-data-v2.webp",
+    alt: "A man and woman reviewing analytics in a technology workspace",
     href: "#technology",
   },
 ];
@@ -130,29 +133,25 @@ export function About() {
             </span>
           </div>
           <div className="grid gap-5 lg:grid-cols-3">
-            {showcase.map((item, index) => (
+            {showcase.map((item) => (
               <a
                 key={item.title}
                 href={item.href}
-                className="group relative isolate min-h-[420px] overflow-hidden rounded-[24px] bg-night text-white"
+                className="group flex h-full flex-col overflow-hidden rounded-[24px] border border-ink/10 bg-night text-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-coral"
               >
-                <Image
-                  src={item.image}
-                  alt=""
-                  fill
-                  sizes="(min-width: 1024px) 410px, 100vw"
-                  className="-z-20 object-cover transition duration-700 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 -z-10 bg-[linear-gradient(to_top,rgba(6,16,13,0.98),rgba(6,16,13,0.12)_75%)]" />
-                <div className="flex min-h-[420px] flex-col justify-end p-7">
-                  <span className="font-mono text-[10px] text-lime">0{index + 1}</span>
-                  <h4 className="mt-4 text-3xl font-semibold">{item.title}</h4>
-                  <p className="mt-3 max-w-xs text-sm leading-6 text-white/60">
-                    {item.text}
-                  </p>
-                  <span className="mt-6 text-sm font-semibold text-lime">
-                    Explore <span aria-hidden="true">↗</span>
-                  </span>
+                <div className="relative aspect-[3/2] w-full overflow-hidden bg-ink/10">
+                  <Image
+                    src={item.image}
+                    alt={item.alt}
+                    fill
+                    sizes="(min-width: 1328px) 412px, (min-width: 1024px) 32vw, calc(100vw - 48px)"
+                    className="object-cover transition duration-700 motion-safe:group-hover:scale-105"
+                  />
+                </div>
+                <div className="flex flex-1 flex-col p-7">
+                  <h4 className="text-2xl font-semibold tracking-[-0.025em]">{item.title}</h4>
+                  <p className="mt-3 text-base leading-7 text-white/75">{item.text}</p>
+                  <span className="mt-auto pt-6 text-sm font-semibold text-lime">Explore</span>
                 </div>
               </a>
             ))}
