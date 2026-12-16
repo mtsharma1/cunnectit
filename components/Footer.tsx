@@ -44,7 +44,7 @@ export function Footer() {
   return (
     <footer className="bg-[#f4f2ef] text-ink">
       <div className="container-shell">
-        <div className="pt-12 lg:pt-14">
+        <div className="pt-8">
           <Link
             href="/#top"
             aria-label="Cunnectit home"
@@ -54,13 +54,13 @@ export function Footer() {
           </Link>
         </div>
 
-        <div className="grid gap-12 pt-10 lg:grid-cols-2 lg:gap-20 lg:pt-12">
+        <div className="grid gap-8 pt-6 lg:grid-cols-2 lg:gap-12">
           <div>
             <h2 className="text-2xl font-medium">Services</h2>
-            <div className="mt-4 h-0.5 w-12 bg-coral" />
-            <div className="mt-8 grid gap-8 sm:grid-cols-2">
+            <div className="mt-3 h-0.5 w-12 bg-coral" />
+            <div className="mt-5 grid items-start gap-6 sm:grid-cols-2">
               {serviceColumns.map((column, index) => (
-                <nav key={index} className="grid gap-4" aria-label={`Services column ${index + 1}`}>
+                <nav key={index} className="grid content-start gap-3" aria-label={`Services column ${index + 1}`}>
                   {column.map((link) => (
                     <Link
                       key={link.label}
@@ -77,10 +77,10 @@ export function Footer() {
 
           <div>
             <h2 className="text-2xl font-medium">About us</h2>
-            <div className="mt-4 h-0.5 w-12 bg-coral" />
-            <div className="mt-8 grid gap-8 sm:grid-cols-2">
+            <div className="mt-3 h-0.5 w-12 bg-coral" />
+            <div className="mt-5 grid items-start gap-6 sm:grid-cols-2">
               {companyColumns.map((column, index) => (
-                <nav key={index} className="grid gap-4" aria-label={`Company column ${index + 1}`}>
+                <nav key={index} className="grid content-start gap-3" aria-label={`Company column ${index + 1}`}>
                   {column.map((link) => (
                     <Link
                       key={link.label}
@@ -96,7 +96,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-16 border-t border-ink/10 pt-8">
+        <div className="mt-8 border-t border-ink/10 pb-6 pt-5">
           <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
             <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-ink/65">
               {legal.map((item, index) => (
@@ -117,7 +117,7 @@ export function Footer() {
             <p className="text-xs font-medium text-ink/70">India · English⌃</p>
           </div>
 
-          <div className="mt-9 flex flex-col gap-3 text-xs text-ink/55 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-5 flex flex-col gap-3 text-xs text-ink/55 sm:flex-row sm:items-center sm:justify-between">
             <p>Copyright © 2026 Cunnect IT. All rights reserved.</p>
             <p>Greater Noida · Delhi NCR · India</p>
           </div>
